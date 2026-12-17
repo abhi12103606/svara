@@ -1468,19 +1468,26 @@
           <!-- Quick Language Switcher -->
           <section class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
+            <div>
                 <h2 class="text-lg font-semibold">Browse by Language</h2>
-                <p class="text-xs text-sec">${state.catalogMode === 'full' ? 'Streaming complete full-length tracks (free catalog)' : 'Streaming 30s mainstream previews'}</p>
+                <p class="text-xs text-sec">${
+                  state.catalogMode === 'jiosaavn' ? 'Streaming full-length, ad-free songs (JioSaavn)' :
+                  state.catalogMode === 'radio' ? 'Streaming live, ad-free radio stations' :
+                  state.catalogMode === 'youtube' ? 'Streaming via YouTube' :
+                  state.catalogMode === 'full' ? 'Streaming complete full-length tracks (free catalog)' :
+                  'Streaming 30s mainstream previews'
+                }</p>
               </div>
               <div class="flex items-center gap-2">
-                <div class="inline-flex p-0.5 rounded-full subtle-bg border border-soft text-xs">
+                <div class="inline-flex flex-wrap p-0.5 rounded-full subtle-bg border border-soft text-xs">
+                  <button onclick="setCatalogMode('jiosaavn')" class="px-2.5 py-1 rounded-full font-medium transition-colors ${state.catalogMode === 'jiosaavn' ? 'accent-bg' : 'text-sec'}">JioSaavn</button>
+                  <button onclick="setCatalogMode('radio')" class="px-2.5 py-1 rounded-full font-medium transition-colors ${state.catalogMode === 'radio' ? 'accent-bg' : 'text-sec'}">Radio</button>
                   <button onclick="setCatalogMode('full')" class="px-2.5 py-1 rounded-full font-medium transition-colors ${state.catalogMode === 'full' ? 'accent-bg' : 'text-sec'}">Full (Free)</button>
                   <button onclick="setCatalogMode('youtube')" class="px-2.5 py-1 rounded-full font-medium transition-colors ${state.catalogMode === 'youtube' ? 'accent-bg' : 'text-sec'}">YouTube</button>
                   <button onclick="setCatalogMode('preview')" class="px-2.5 py-1 rounded-full font-medium transition-colors ${state.catalogMode === 'preview' ? 'accent-bg' : 'text-sec'}">30s Hits</button>
                 </div>
                 <button onclick="openLanguage(state.selectedLanguage)" class="text-xs font-medium text-[var(--accent)] hover:underline">All</button>
-              </div>
-            </div>
+              </div>            </div>
             <div class="flex flex-wrap gap-2">
               ${LANGUAGES.map(l => `
                 <button onclick="loadLanguageTracks('${l.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border ${state.selectedLanguage === l.id ? 'accent-bg border-transparent' : 'surface border-soft text-sec hover:bg-[var(--bg-hover)]'}">
