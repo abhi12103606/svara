@@ -1083,12 +1083,8 @@
         }];
       }
 
-      if (!state.youtubeApiKey) {
-        throw new Error('Add your free YouTube API key (top right "YT Key" button) to search YouTube');
-      }
-
       const searchTerm = `${q} official song`;
-      const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=18&q=${encodeURIComponent(searchTerm)}&key=${encodeURIComponent(state.youtubeApiKey)}`;
+      const url = `https://svara-yt.grandhi-12103606.workers.dev/?q=${encodeURIComponent(searchTerm)}`;
       let data;
       try {
         const res = await fetch(url);
