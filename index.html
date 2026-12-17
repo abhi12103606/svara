@@ -1146,11 +1146,17 @@
         };
       });
     }
-
+    
     async function fetchTracksFromAPI(query, languageLabel = 'Global') {
       const qSingle = Array.isArray(query) ? query[0] : query;
       if (extractYouTubeId(qSingle)) {
         return await fetchTracksFromYouTube(qSingle, languageLabel);
+      }
+      if (state.catalogMode === 'jiosaavn') {
+        return await fetchPreviewsFromItunes(qSingle, languageLabel);
+      }
+      if (state.catalogMode === 'radio') {
+        return await fetchRadioStations(qSingle, languageLabel);
       }
       if (state.catalogMode === 'youtube') {
         return await fetchTracksFromYouTube(query, languageLabel);
