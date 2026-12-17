@@ -1146,6 +1146,35 @@
         };
       });
     }
+
+    async function fetchRadioStations(query, languageLabel = 'Global') {
+      const url = `https://svara-yt.grandhi-12103606.workers.dev/radio?q=${encodeURIComponent(query || 'hindi')}`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Radio request failed');
+        const stations = await res.json();
+        return (Array.isArray(stations) ? stations : [])
+          .filter(s => s.url_resolved || s.url)
+          .map(s => ({
+            id: `radio-${s.stationuuid}`,
+            title: s.name || 'Live Radio',
+            artist: s.country || s.tags || 'Live Stream',
+            album: 'Live Radio',
+            language: s.language || languageLabel,
+            durationSec: 0,
+            art: s.favicon || AMBIENT_TRACKS[0].art,
+            previewUrl: s.url_resolved || s.url,
+            audioUrl: s.url_resolved || s.url,
+            streamUrl: s.url_resolved || s.url,
+            isFullTrack: true,
+            isAmbient: false,
+            source: 'Radio'
+          }));
+      } catch (err) {
+        console.warn('[Svara] Radio search failed:', err);
+        return [];
+      }
+    }
     
     async function fetchTracksFromAPI(query, languageLabel = 'Global') {
       const qSingle = Array.isArray(query) ? query[0] : query;
