@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Svara — Calm Multi-Language Music</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -57,6 +57,34 @@
     .surface {
       background-color: var(--bg-surface);
       border-color: var(--border-soft);
+    }
+
+    /* Safe-area & mobile bottom player clamping */
+    .scroll-area,
+    main {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    #svara-mini-player,
+    [data-player-bar] {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      max-width: calc(100vw - 20px);
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    #svara-mini-player .meta,
+    [data-player-bar] .meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    #svara-mini-player button,
+    [data-player-bar] button {
+      flex-shrink: 0;
     }
 
     .subtle-bg {
