@@ -95,49 +95,6 @@
     color: var(--accent);
   }
 
-  /* Scroll area with auto vertical spacing and safe-area bottom clearance */
-  .scroll-area,
-  main,
-  #track-list {
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-gutter: stable;
-    padding-bottom: calc(104px + env(safe-area-inset-bottom));
-  }
-
-  /* Docked mobile mini-player clamping */
-  #svara-mini-player,
-  [data-player-bar],
-  footer.player {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    width: auto;
-    max-width: calc(100% - 20px);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
-    z-index: 60;
-  }
-
-  #svara-mini-player .meta,
-  [data-player-bar] .meta,
-  #svara-mini-player > :first-child,
-  [data-player-bar] > :first-child,
-  footer.player > :first-child {
-    min-width: 0;
-    flex: 1 1 auto;
-    overflow: hidden;
-  }
-
-  #svara-mini-player button,
-  [data-player-bar] button,
-  footer.player button {
-    flex-shrink: 0;
-  }
-
   /* Custom subtle range slider */
   input[type="range"].calm-range {
     -webkit-appearance: none;
@@ -200,52 +157,69 @@
   .eq-bar-2 { animation: eqBar 0.6s ease-in-out 0.2s infinite; }
   .eq-bar-3 { animation: eqBar 0.9s ease-in-out 0.4s infinite; }
 
+  /* Mobile docked single-row player bar & safe-area clearance */
   @media (max-width: 768px) {
-  footer,
-  [class*="player"],
-  [id*="player"] {
-    max-width: 100vw !important;
-    width: 100% !important;
-    left: 0 !important;
-    right: 0 !important;
-    box-sizing: border-box !important;
-    overflow-x: clip !important;
-  }
+    #main-scroll {
+      padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+    }
 
-  footer *,
-  [class*="player"] *,
-  [id*="player"] * {
-    min-width: 0;
-  }
+    footer {
+      position: fixed !important;
+      left: 8px !important;
+      right: 8px !important;
+      bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+      width: auto !important;
+      max-width: calc(100% - 16px) !important;
+      border-radius: 16px !important;
+      border: 1px solid var(--border-soft) !important;
+      padding: 8px 10px !important;
+      overflow-x: clip !important;
+      z-index: 45 !important;
+    }
 
-  footer button,
-  [class*="player"] button,
-  [id*="player"] button {
-    flex-shrink: 0 !important;
-  }
-}
+    footer > div {
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
 
-    @media (max-width: 768px) {
-  body > div:last-of-type,
-  body > footer:last-of-type {
-    max-width: 100vw !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
+    footer > div > :first-child {
+      width: auto !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      gap: 8px !important;
+    }
 
-  body > div:last-of-type .flex,
-  body > footer:last-of-type .flex {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
+    footer > div > :first-child > :last-child {
+      display: none !important;
+    }
 
-  body > div:last-of-type button,
-  body > footer:last-of-type button {
-    flex-shrink: 0 !important;
+    footer > div > :nth-child(2) {
+      width: auto !important;
+      flex: 0 0 auto !important;
+      gap: 0 !important;
+    }
+
+    footer > div > :nth-child(2) > :last-child,
+    #btn-shuffle,
+    #btn-repeat {
+      display: none !important;
+    }
+
+    #btn-prev,
+    #btn-next {
+      padding: 6px !important;
+      flex-shrink: 0 !important;
+    }
+
+    #btn-play-pause {
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+      flex-shrink: 0 !important;
+    }
   }
-}
-  
-  </style>
+</style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden select-none">
 
