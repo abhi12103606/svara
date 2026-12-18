@@ -10,6 +10,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+
+/* Lyrics Modal / Sheet */
+#lyrics-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+#lyrics-modal.hidden {
+  display: none !important;
+}
+
+#lyrics-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 24px 8px 80px;
+  scroll-behavior: smooth;
+}
+
+.lyric-line {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lyric-line:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.lyric-line.active {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 1.3rem;
+  background: var(--accent-soft);
+}
+    
   :root {
     --bg-app: #F7F5F0;
     --bg-surface: #FFFFFF;
@@ -534,6 +580,26 @@
     </div>
   </div>
 
+
+<!-- Full-Screen Lyrics Sheet -->
+<div id="lyrics-modal" class="hidden">
+  <div class="flex items-center justify-between pb-3 border-b border-soft shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <img id="lyrics-art" src="" alt="" class="w-10 h-10 rounded-lg object-cover bg-[var(--bg-subtle)] shrink-0" />
+      <div class="min-w-0">
+        <div id="lyrics-title" class="text-sm font-semibold truncate">No track playing</div>
+        <div id="lyrics-artist" class="text-xs text-sec truncate"></div>
+      </div>
+    </div>
+    <button id="btn-close-lyrics" title="Close Lyrics" class="p-2 rounded-xl subtle-bg hover:bg-[var(--bg-hover)] text-sec shrink-0">
+      <i data-lucide="chevron-down" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <div id="lyrics-status" class="text-xs text-mut py-2 text-center hidden"></div>
+  <div id="lyrics-scroll" class="max-w-2xl w-full mx-auto space-y-1"></div>
+</div>
+  
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full surface border border-soft shadow-lg text-xs font-medium flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
